@@ -1,0 +1,778 @@
+
+
+;---------------------------------------
+;	 The first submenu handler     |
+;---------------------------------------
+;-----------------------------------------------------------------------------
+LINE_SIZES_EVAL PROC
+		pusham
+		XOR	BX, BX		; pointer at PROG
+		XOR	DI, DI		; line counter
+		MOV	SI, TEXTP[6]		;
+		SUB	SI, 3			; max line lenght
+LOOP_L_S_E_01:	MOV	DX, BX
+		CALL	NEXT_LINE
+		JNZ	GO_L_S_E_01
+		MOV	NR_OF_LINES, DI
+		CLC
+		JMP	L_S_E_EXIT
+GO_L_S_E_01:	MOV	CX, BX
+		SUB	BX, DX
+		MOV	DX, BX
+		MOV	BX, CX
+		SHL	DI, 1
+		MOV	LINE_SIZES[DI], DX
+		SHR	DI, 1
+		INC	DI
+		CMP	DX, SI
+		JL	LOOP_L_S_E_01
+		STC
+L_S_E_EXIT:	popam
+		RET
+LINE_SIZES_EVAL ENDP
+
+;-----------------------------------------------------------------------------
+DOSFILENAMECHAR PROC
+		MOV	DL, PROG_SPEC[BX]
+		CMP	DL, '}'
+		JZ	IS_DFNC
+		CMP	DL, '{'
+		JA	NOT_DFNC
+		CMP	DL, '_'
+		JAE	IS_DFNC
+		CMP	DL, 'Z'
+		JA	NOT_DFNC
+		CMP	DL, '@'
+		JAE	IS_DFNC
+		CMP	DL, '9'
+		JA	NOT_DFNC
+		CMP	DL, '0'
+		JAE	IS_DFNC
+		CMP	DL, '-'
+		JZ	IS_DFNC
+		CMP	DL, ')'
+		JA	NOT_DFNC
+		CMP	DL, '#'
+		JAE	IS_DFNC
+		CMP	DL, '!'
+		JZ	IS_DFNC
+NOT_DFNC:	CLC
+		JMP	DFNC_EXIT
+IS_DFNC:	STC
+DFNC_EXIT:	RET
+DOSFILENAMECHAR ENDP
+
+;-----------------------------------------------------------------------------
+READ_FILE_SR	PROC
+		pusham
+
+		OPFILE	PROG_SPEC, HANDLE, DOS_OP_READ
+		JNC	GO_NOPT_02
+		MESSAGE F_NO_EXIST_STR
+		MOV	BX, CURR_PL
+		MOV	EXIST_FILE[BX], NO
+		MOV	SICK_BATTLE_P[BX], YES
+		JMP	NEW_FILE_EXIST
+
+GO_NOPT_02:
+		MOV	PROG_BUFF[0], PROG_BUFF_MAX
+		RDFILE	HANDLE, PROG, PROG_BUFF, PROG_BUFF[2]
+		CLFILE	HANDLE
+		MOV	BX, PROG_BUFF[2]
+		DEC	BX
+		CMP	PROG[BX], EOF
+		JZ	GO_CLOSED_FILE
+		MOV	PROG[BX+1], EOF
+		INC	PROG_BUFF[2]
+GO_CLOSED_FILE: COMP	PROG_BUFF[2], PROG_BUFF_MAX
+		JL	GO_NOPT_03
+		MESSAGE FILE_2_LONG_STR
+		JMP	R_F_SR_EXIT
+GO_NOPT_03:	CALL	LINE_SIZES_EVAL
+		JNC	GO_NOPT_04
+		MESSAGE LINE_2_LONG_STR
+		JMP	R_F_SR_EXIT
+
+GO_NOPT_04:	MESSAGE FINE_STR
+		MOV	BX, CURR_PL
+		MOV	EXIST_FILE[BX], YES
+
+NEW_FILE_EXIST:
+		CALL	DEL_LFs_2_PT
+		CALL	TEXTP_INIT
+
+		MOV	BX, NAME_PTR
+		XOR	DI, DI
+		MOV	CX, 8
+		MOV	SI, 320
+		MOV	AL, NAME_POS
+		XOR	AH, AH
+		SHL	AX, 1
+		ADD	SI, AX
+		MOVE	ES, SCR_SEGM
+LOOP_REDCD_02:
+		MOV	AL, PROG_SPEC[DI]
+		MOV	PROG_NAME[BX+DI], AL
+		MOV	byte ptr ES:[SI], AL
+		MOV	byte ptr SCREEN_01[SI], AL
+		MOV	byte ptr SCREEN_02[SI], AL
+		ADD	SI, 2
+		INC	DI
+		LOOP	LOOP_REDCD_02
+		MOVE	ES, MYARENA
+
+		MOV	BX, CURR_PL
+		MOV	DI, BX
+		SHR	DI, 1
+		CALL	LIGHT_MM
+
+R_F_SR_EXIT:	popam
+		RET
+READ_FILE_SR	ENDP
+
+;-----------------------------------------------------------------------------
+FILE_FIND	PROC
+		pusham
+
+		WOPEN	FF_WIND
+
+		MOV	NEXT_FILE_LPOS, 7
+		MOV	NEXT_FILE_RPOS, 1
+		MOV	NR_OF_BPs, 0
+
+		FCBCLL	DOS_SETDTA, WORK_DTA
+		FCBCLL	DOS_FSFRST, FCB_SEARCH
+		JE	FIRST_FOUND
+		MESSAGE NO_FILE_STR
+		JMP	FILE_FIND_EXIT
+
+FIRST_FOUND:	CUR_POS NEXT_FILE_LPOS, NEXT_FILE_RPOS
+		MOV	byte ptr WORK_DTA+9, '$'
+		WRSTR	WORK_DTA+1
+		INC	NR_OF_BPs
+		FCBCLL	DOS_FSNEXT, FCB_SEARCH
+		JNE	GO_FF_01
+		ADD	NEXT_FILE_RPOS, 10
+		CMP	NEXT_FILE_RPOS, 75
+		JL	FIRST_FOUND
+		MOV	NEXT_FILE_RPOS, 1
+		INC	NEXT_FILE_LPOS
+		JMP	FIRST_FOUND
+
+GO_FF_01:	MOVE	ES, SCR_SEGM
+		MOV	BPs_PTR, 0
+
+LOOP_FF_01:	MOV	DI, BPs_PTR
+		SHL	DI, 1
+		shl    di,1
+		ADD	DI, BPs_PTR
+		SHL	DI, 1
+		shl    di,1
+		ADD	DI, 1122
+		MOV	byte ptr ES:[DI+1], 01110000B
+		MOV	byte ptr ES:[DI+3], 01110000B
+		MOV	byte ptr ES:[DI+5], 01110000B
+		MOV	byte ptr ES:[DI+7], 01110000B
+		MOV	byte ptr ES:[DI+9], 01110000B
+		MOV	byte ptr ES:[DI+11], 01110000B
+		MOV	byte ptr ES:[DI+13], 01110000B
+		MOV	byte ptr ES:[DI+15], 01110000B
+		KEYBRD	KBD_GETABUTTON
+		MOV	byte ptr ES:[DI+1], 00000111B
+		MOV	byte ptr ES:[DI+3], 00000111B
+		MOV	byte ptr ES:[DI+5], 00000111B
+		MOV	byte ptr ES:[DI+7], 00000111B
+		MOV	byte ptr ES:[DI+9], 00000111B
+		MOV	byte ptr ES:[DI+11], 00000111B
+		MOV	byte ptr ES:[DI+13], 00000111B
+		MOV	byte ptr ES:[DI+15], 00000111B
+
+		CMP	AH, KEY_ENTER
+		JNZ	GO_FF_02
+		JMP	GET_FF_FNAME
+GO_FF_02:
+		CMP	AH, KEY_RIGHT
+		JNZ	GO_FF_03
+		INC	BPs_PTR
+		ROLL	BPs_PTR, NR_OF_BPs
+		JMP	LOOP_FF_01
+GO_FF_03:
+		CMP	AH, KEY_LEFT
+		JNZ	GO_FF_04
+		ADDW	BPs_PTR, NR_OF_BPs
+		DEC	BPs_PTR
+		ROLL	BPs_PTR, NR_OF_BPs
+		JMP	LOOP_FF_01
+GO_FF_04:
+		CMP	AH, KEY_ESC
+		JNZ	GO_FF_05
+		JMP	FILE_FIND_EXIT
+GO_FF_05:
+		CMP	AH, KEY_UP
+		JNZ	GO_FF_06
+		CMP	NR_OF_BPs, 8
+		JL	GO_FF_06
+		ADDW	BPs_PTR, NR_OF_BPs
+		SUB	BPs_PTR, 8
+		ROLL	BPs_PTR, NR_OF_BPs
+		JMP	LOOP_FF_01
+GO_FF_06:
+		CMP	AH, KEY_DOWN
+		JNZ	GO_FF_07
+		CMP	NR_OF_BPs, 8
+		JL	GO_FF_07
+		ADD	BPs_PTR, 8
+		ROLL	BPs_PTR, NR_OF_BPs
+		JMP	LOOP_FF_01
+GO_FF_07:
+		JMP	LOOP_FF_01
+GET_FF_FNAME:
+		MOVEB	PROG_SPEC[0], ES:[DI]
+		MOVEB	PROG_SPEC[1], ES:[DI+2]
+		MOVEB	PROG_SPEC[2], ES:[DI+4]
+		MOVEB	PROG_SPEC[3], ES:[DI+6]
+		MOVEB	PROG_SPEC[4], ES:[DI+8]
+		MOVEB	PROG_SPEC[5], ES:[DI+10]
+		MOVEB	PROG_SPEC[6], ES:[DI+12]
+		MOVEB	PROG_SPEC[7], ES:[DI+14]
+		MOV	PROG_SPEC[8], 0
+		CALL	READ_FILE_SR
+
+FILE_FIND_EXIT:
+		CALL	LOAD_SCREEN_02
+		popam
+		RET
+FILE_FIND	ENDP
+
+;-----------------------------------------------------------------------------
+NAME_OPT	PROC
+		pusham
+		JMP	GO_NEW_FSPEC
+
+GO_BAD_FSPEC:	MESSAGE BAD_FSPEC_STR
+		JMP	NAME_OPT_EXIT
+
+GO_NEW_FSPEC:
+GO_NOPT_01:	CUR_POS FSM_LPOS[0], FSM_RPOS[0]	; clear inputline
+		WRSTR	BLANK_SPEC_STR			;
+		CUR_POS FSM_LPOS[0], FSM_RPOS[0]	;
+
+		CUR_SIZE 0, 7		; visible cursor
+		RDFNAME PROG_SPEC_BUFF			; read a filespec
+		CUR_SIZE 16, 0		; invisible cursor
+
+		CMP	PROG_SPEC_BUFF[1], 0		;  its lenght is 0
+		JNZ	GO_NOPT_48
+		JMP	GO_BAD_FSPEC
+GO_NOPT_48:	CMP	PROG_SPEC[0], ' '               ;  it begins with space
+		JNZ	GO_NOPT_49
+		JMP	GO_BAD_FSPEC
+
+GO_NOPT_49:	XOR	BX, BX			;
+		MOV	CL, PROG_SPEC_BUFF[1]	;
+		XOR	CH, CH			; does it consist of
+LOOP_NOPT_50:	CMP	PROG_SPEC[BX], '.'      ;
+		JNZ	GO_NOPT_51		;   legal filename chars,
+		MESSAGE NO_EXT_STR		;
+		JMP	NAME_OPT_EXIT		;     or not ?
+GO_NOPT_51:	CALL	DOSFILENAMECHAR 	;
+		JC	GO_NOPT_52		;
+		JMP	GO_BAD_FSPEC		;
+GO_NOPT_52:	INC	BX			;
+		LOOP	LOOP_NOPT_50		;
+
+LOOP_SPEC_CLR:
+		INC	BX				;   of PROG_SPEC
+		CMP	BX, 9				;
+		JGE	GO_SPEC_OK			; clear the rest
+		MOV	PROG_SPEC[BX], ' '              ;
+		JMP	LOOP_SPEC_CLR			;
+
+GO_SPEC_OK:	CALL	READ_FILE_SR
+
+NAME_OPT_EXIT:	popam
+		RET
+NAME_OPT	ENDP
+
+;-----------------------------------------------------------------------------
+ATATIME_OPT	PROC
+		pusham
+		CUR_POS FSM_LPOS[4], FSM_RPOS[4]
+		CUR_SIZE 0, 7		; visible cursor
+		DOSCALL DOS_STRDCHE
+		CUR_SIZE 16, 0		; invisible cursor
+		SUB	AL, '0'
+		XOR	AH, AH
+		MOV	BX, CURR_PL
+		MOV	PL_AT_A_TIME[BX], AX
+		popam
+		RET
+ATATIME_OPT	ENDP
+
+;-----------------------------------------------------------------------------
+SAVE_FILE	PROC
+		pusham
+		MOV	BX, CURR_PL
+		CMP	EXIST_FILE[BX], YES
+		JZ	GO_SAVE_01
+		MESSAGE WHAT_SAVE_STR
+		JMP	SAVE_FILE_EXIT
+GO_SAVE_01:
+		CALL	INS_LFs_2_PR
+		MOV	BX, NAME_PTR
+		XOR	DI, DI
+		MOV	CX, 8
+LOOP_SL_02:	MOVEB	PROG_SPEC[DI], PROG_NAME[BX]
+		INC	BX
+		INC	DI
+		LOOP	LOOP_SL_02
+		MOV	PROG_SPEC[DI], 0
+		HNDCRE	DOS_CRE_NTRUNC, PROG_SPEC
+		JC	EXIST_YET
+		MOV	HANDLE, AX
+		JMP	GO_WRITE_FILE
+EXIST_YET:
+		CLFILE	AX
+		MESSAGE EXIST_YET_STR
+		MOV	AX, KEYCODE
+		CMP	AH, 21		; KEY_Y
+		JNZ	SAVE_FILE_EXIT
+		HNDCRE	DOS_CRE_TRUNC, PROG_SPEC
+		MOV	HANDLE, AX
+GO_WRITE_FILE:	MOVPTR	HANDLE, 0, 0, DFBP
+		WRFILE	HANDLE, PROG, PROG_BUFF[2], PROG_BUFF[0]
+		CLFILE	HANDLE
+SAVE_FILE_EXIT:
+		popam
+		RET
+SAVE_FILE	ENDP
+
+;-----------------------------------------------------------------------------
+;-----------------------------------------------------------------------------
+REDCODE 	PROC
+		pusham
+		MOV	DI, F_SUBM_PTR
+REDCODE_START:
+		MOV	BX, CURR_PL
+		MOV	DX, PL_AT_A_TIME[BX]
+		ADD	DL, '0'
+		CUR_POS FSM_LPOS[4], FSM_RPOS[4]
+		DOSCALL DOS_STWRCH
+
+LOOP_REDCD_33:	HANDLE_SM F_SUBM
+		MOV	DI, F_SUBM_PTR
+		JC	LOOP_KE_01
+		CMP	WINDOW_MOVED, YES
+		JNZ	GO_REDCD_15
+		CALL	LOAD_SCREEN_01
+		WOPEN	F_SUBM
+		CALL	SAVE_SCREEN_02
+		JMP	REDCODE_START
+	       ;----------------------
+LOOP_KE_01:	MOV	BX, CURR_PL
+		CMP	EXIST_FILE[BX], YES
+		JZ	GO_KE_02
+		MESSAGE NONEINPROG_STR
+		JMP	REDCODE_EXIT
+GO_KE_02:	CALL	REDCODE_WORK
+		MOV	BX, CURR_PL
+		MOV	SICK_BATTLE_P[BX], NO
+		JNC	GO_KE_01
+		MOV	SICK_BATTLE_P[BX], YES
+GO_KE_01:	JMP	REDCODE_EXIT
+	       ;----------------------
+GO_REDCD_15:	CMP	DI, 1
+		JNZ	GO_REDCD_16
+		CALL	NAME_OPT
+
+GO_REDCD_16:	CMP	DI, 2
+		JNZ	GO_REDCD_17
+		CALL	FILE_FIND
+
+GO_REDCD_17:	CMP	DI, 3
+		JNZ	GO_REDCD_18
+		CALL	TEXT_PROCESSOR
+
+GO_REDCD_18:	CMP	DI, 4
+		JNZ	GO_REDCD_19
+		CALL	SAVE_FILE
+
+GO_REDCD_19:	CMP	DI, 5
+		JNZ	GO_REDCD_20
+		CALL	ATATIME_OPT
+GO_REDCD_20:
+		JMP	REDCODE_START
+
+REDCODE_EXIT:
+		popam
+		RET
+REDCODE 	ENDP
+
+
+;---------------------------------------
+;      The real REDCODE assembler      |
+;---------------------------------------
+;---------------------------------------
+;      1. Capitalize the whole PROG    |
+;---------------------------------------
+REDCODE_WORK	PROC
+		pusham
+
+		CALL	PROGTEXT_2_PROG
+
+		XOR	BX, BX
+		DEC	BX
+LOOP_REDCDW_01: INC	BX
+		CMP	BX, PROG_BUFF[2]
+		JZ	END_REDCDW_01
+		CMP	PROG[BX], 'a'
+		JL	LOOP_REDCDW_01
+		CMP	PROG[BX], 'z'
+		JG	LOOP_REDCDW_01
+		SUB	PROG[BX], 32
+		JMP	LOOP_REDCDW_01
+END_REDCDW_01:
+		jmp	symbol_table
+
+;---------------------------------------
+;     2. Erase blank & comment lines   |
+;---------------------------------------
+comment_line	proc
+		pusham
+
+GO71:		CMP	PROG[BX], ';'
+		JNZ	GO72
+		stc
+		JMP	end71
+
+GO72:		MOV	DX, BX
+LOOP72: 	CMP	PROG[BX], CR
+		Jnz	go721
+		stc
+		jmp	end71
+go721:		CALL	SPACE_OR_TAB
+		JNZ	go722
+		INC	BX
+		JMP	LOOP72
+
+go722:		clc
+END71:
+		popam
+		ret
+comment_line	endp
+
+;---------------------------------------
+;	  3. Make the symbol table     |
+;---------------------------------------
+symbol_table:	MOV	LABEL_DB, 0
+		XOR	BX, BX		; PROG pointer
+		XOR	CX, CX		; line counter
+		JMP	GO81
+LOOP81: 	inc	cl
+loop811:	CALL	NEXT_LINE
+		JZ	SZIMB_END
+GO81:		call	comment_line
+		jc	loop811
+		CMP	PROG[BX], SPACE
+		JNZ	ITS_LABEL
+		JMP	LOOP81
+
+ITS_LABEL:
+		MOV	DI, LABEL_DB
+		MOV	LABEL_LENGHT[DI], 0
+		MOV	SI, DI
+		SHL	SI, 1
+		shl    si,1
+		shl    si,1
+		shl    si,1
+LOOP82: 	MOV	AL, PROG[BX]
+		MOV	LABELS[SI], AL
+		INC	LABEL_LENGHT[DI]
+		INC	BX
+		INC	SI
+		CALL	SPACE_OR_TAB
+		JZ	GO82
+		CMP	PROG[BX], CR
+		JNZ	LOOP82
+GO82:		INC	LABEL_DB
+		MOV	LABEL_VALUE[DI], CL
+		JMP	LOOP81
+
+SZIMB_END:
+
+;---------------------------------------
+;	 4. Search for START label     |
+;---------------------------------------
+		XOR	DX, DX
+		DEC	DX
+LOOP90: 	INC	DX		;
+		CMP	DX, LABEL_DB	; loop of labels
+		JZ	ISNT_START
+		MOV	BX, DX
+		SHL	BX, 1
+		shl    bx,1
+		shl    bx,1
+		shl    bx,1
+		MOV	SI, OFFSET START_L
+		MOV	DI, OFFSET LABELS
+		ADD	DI, BX
+		MOV	CX, 5
+		CALL	S_COMP
+		JNZ	LOOP90
+
+		MOV	BX, DX		; that's the START
+		MOV	AL, LABEL_VALUE[BX]
+		XOR	AH, AH
+		MOV	DX, AX		; START in the CODE_BUFF
+		MOV	BX, CURR_PL
+		MOV	STARTS[BX], DX
+		JMP	GO90
+
+ISNT_START:	MESSAGE ISNT_START_STR
+		STC
+		JMP	RC_ERR_NO_POS
+
+GO90:
+;---------------------------------------
+;	 5. Search for END label       |
+;---------------------------------------
+		XOR	DX, DX
+		DEC	DX
+LOOP95: 	INC	DX		;
+		CMP	DX, LABEL_DB	; loop of labels
+		JZ	ISNT_END
+		MOV	BX, DX
+		SHL	BX, 1
+		shl    bx,1
+		shl    bx,1
+		shl    bx,1
+		MOV	SI, OFFSET END_L
+		MOV	DI, OFFSET LABELS
+		ADD	DI, BX
+		MOV	CX, 3
+		CALL	S_COMP
+		JNZ	LOOP95
+
+		MOV	BX, DX		; that's the END
+		MOV	AL, LABEL_VALUE[BX]
+		XOR	AH, AH
+		MOV	LAST_LINE, AX
+		JMP	GO95
+
+ISNT_END:	MESSAGE ISNT_END_STR
+		STC
+		JMP	RC_ERR_NO_POS
+
+GO95:
+;---------------------------------------
+;	6. Begin of assembling	       |
+;---------------------------------------
+		mov	bx, curr_pl
+		mov	pr_own_base[bx], 0
+		MOV	CX, CODE_BUFF_MAX*4	;
+		MOV	BX, CODE_PTR		; clear that half
+		SHL	BX, 1
+		shl    bx,1
+		shl    bx,1
+LOOP_BOF_01:	MOV	CODE_BUFF[BX], 0	;   of
+		ADD	BX, 2			;     CODE_BUFF
+		LOOP	LOOP_BOF_01		;
+
+		XOR	BX, BX		; PROG[pointer]
+		MOV	LINE_COUNTER, 0
+		JMP	GO101
+
+LOOP101:	INC	CODE_PTR
+		INC	LINE_COUNTER
+loop1011:	call	next_line
+		COMP	LINE_COUNTER, LAST_LINE
+		JNZ	GO101
+		JMP	REDCODE_W_EXIT
+
+GO101:		call	comment_line
+		jc	loop1011
+		CALL	NEXT_SPACE	; search for a command
+		CALL	NEXT_CHAR	;
+		XOR	DX, DX
+		DEC	DX
+LOOP100:	INC	DX
+		CMP	DX, 11D 	; the last is the PCT
+		JZ	NOT_COMMAND
+
+		MOV	DI, OFFSET PROG
+		ADD	DI, BX
+		MOV	SI, OFFSET COMMANDS
+		MOV	AX, DX
+		SHL	AX, 1
+		SHL	AX, 1
+		ADD	SI, AX
+		MOV	CX, 3
+		CALL	S_COMP		; DX-th command ?
+		JNZ	LOOP100
+		ADD	BX, 3
+		CALL	SPACE_OR_TAB
+		JNZ	LOOP100
+		JMP	GO100
+
+NOT_COMMAND:
+		MESSAGE NOT_COMMAND_STR
+		STC
+		JMP	REDCODE_W_ERR
+
+GO100:		MOV	DI, CODE_PTR	       ; found the DX-th command
+		SHL	DI, 1
+		shl    di,1
+		shl    di,1
+		MOV	CODE_BUFF_B[DI+MW_HEAD+1], DL
+		PUSH	BX
+		MOV	BX, CURR_PL
+		INC	PR_OWN_BASE[BX]
+		SHR	BL, 1
+		INC	BL
+		MOV	CODE_BUFF_B[DI+MW_HEAD+0], BL
+		POP	BX
+		CALL	NEXT_CHAR		; search for the operand
+
+		CMP	DX, CM_DAT
+		JNZ	A_FD_SEARCH
+		JMP	B_FD_SEARCH
+
+A_FD_SEARCH:	CMP	PROG[BX],'<'
+		JNZ	GO102
+		MOV	CODE_BUFF_B[DI+AD_MODE+1], ADI
+		INC	BX
+		JMP	GO1050
+
+GO102:		CMP	PROG[BX], '@'
+		JNZ	GO103
+		MOV	CODE_BUFF_B[DI+AD_MODE+1], IND
+		INC	BX
+		JMP	GO1050
+
+GO103:		CMP	PROG[BX], '$'
+		JNZ	GO104
+		MOV	CODE_BUFF_B[DI+AD_MODE+1], DIR
+		INC	BX
+		JMP	GO1050
+
+GO104:		CMP	PROG[BX], '#'
+		JNZ	GO105
+		MOV	CODE_BUFF_B[DI+AD_MODE+1], IMM
+		INC	BX
+		JMP	GO1050
+
+GO105:		MOV	CODE_BUFF_B[DI+AD_MODE+1], DIR
+
+GO1050: 	CALL	NEXT_CHAR
+		MOV	NEGATIVE, 0
+		CMP	PROG[BX], '-'
+		JNZ	GO106
+		MOV	NEGATIVE, 1
+		INC	BX
+GO106:		CALL	DIGIT
+		JZ	GO1060
+		CALL	LABVALUE_2AX
+		JNC	GO1065
+		MESSAGE NO_SUCH_L_STR
+		STC
+		JMP	REDCODE_W_ERR
+GO1065: 	JMP	GO107
+GO1060: 	CALL	LD_NM_2AX
+		JZ	GO107
+		MESSAGE NOT_NUMB_STR
+		STC
+		JMP	REDCODE_W_ERR
+GO107:		CMP	NEGATIVE, 0
+		JZ	GO108
+		MOV	CX, A_LE
+		SUB	CX, AX
+		MOV	AX, CX
+GO108:		MOV	CODE_BUFF[DI+A_FIELD], AX
+
+		CMP	DX, CM_JMP
+		JNZ	GO1080
+		JMP	OPERANDS_READY
+GO1080: 	CMP	DX, CM_SPL
+		JNZ	GO1081
+		JMP	OPERANDS_READY
+
+GO1081: 	CALL	NEXT_SPACE
+		CALL	NEXT_CHAR
+B_FD_SEARCH:	CMP	PROG[BX],'<'
+		JNZ	GO112
+		MOV	CODE_BUFF_B[DI+AD_MODE], ADI
+		INC	BX
+		JMP	GO1150
+
+GO112:		CMP	PROG[BX], '@'
+		JNZ	GO113
+		MOV	CODE_BUFF_B[DI+AD_MODE], IND
+		INC	BX
+		JMP	GO1150
+
+GO113:		CMP	PROG[BX], '$'
+		JNZ	GO114
+		MOV	CODE_BUFF_B[DI+AD_MODE], DIR
+		INC	BX
+		JMP	GO1150
+
+GO114:		CMP	PROG[BX], '#'
+		JNZ	GO115
+		MOV	CODE_BUFF_B[DI+AD_MODE], IMM
+		INC	BX
+		JMP	GO1150
+
+GO115:		MOV	CODE_BUFF_B[DI+AD_MODE], DIR
+
+GO1150: 	CALL	NEXT_CHAR
+		MOV	NEGATIVE, 0
+		CMP	PROG[BX], '-'
+		JNZ	GO116
+		MOV	NEGATIVE, 1
+		INC	BX
+GO116:		CALL	DIGIT
+		JZ	GO1160
+		CALL	LABVALUE_2AX
+		JNC	GO1165
+		MESSAGE NO_SUCH_L_STR
+		STC
+		JMP	REDCODE_W_ERR
+GO1165: 	JMP	GO117
+GO1160: 	CALL	LD_NM_2AX
+		JZ	GO117
+		MESSAGE NOT_NUMB_STR
+		STC
+		JMP	REDCODE_W_ERR
+GO117:		CMP	NEGATIVE, 0
+		JZ	GO118
+		MOV	CX, A_LE
+		SUB	CX, AX
+		MOV	AX, CX
+GO118:		MOV	CODE_BUFF[DI+B_FIELD], AX
+
+OPERANDS_READY: JMP	LOOP101
+
+REDCODE_W_EXIT: CLC
+		jmp	go_red_99
+RC_ERR_NO_POS:	MOV	DI, CURR_PL
+		MOV	PROG_PTR_[DI], 0
+		MOV	PROG_WBE_[DI], 0
+		STC
+		JMP	GO_RED_99
+REDCODE_W_ERR:	mov	di, curr_pl
+		mov	prog_ptr_[di], bx
+		call	prev_line
+		call	prev_line
+		call	prev_line
+		call	prev_line
+		call	prev_line
+		call	prev_line
+		call	prev_line
+		mov	prog_wbe_[di], bx
+		stc
+go_red_99:	popam
+		RET
+REDCODE_WORK	ENDP
+
+
+

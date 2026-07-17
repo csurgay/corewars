@@ -1,0 +1,976 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				   CORE WARS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+							 Csurgay P‚ter
+
+				     - 1 -
+
+
+
+
+
+
+
+				    Tartalom
+
+
+
+
+
+	  1.  Mi is ez a Core War tulajdonk‚ppen ?.............. 2
+
+
+		    1.1  Az alapt”rt‚net........................ 2
+
+		    1.2  A Core Wars szlet‚se.................. 2
+
+		    1.3  A Csataprogram......................... 3
+
+			 1.3.1	Egy p‚lda-csataprogram.......... 4
+
+		    1.4  Az ARENA ‚s a MARS-sz¢................. 4
+
+		    1.5  A REDCODE.............................. 5
+
+			 1.5.1	Az utas¡t sk‚szlet.............. 5
+
+			 1.5.2	A c¡mz‚si m¢dok................. 5
+
+			 1.5.3	N‚h ny c¡mz‚si p‚lda............ 6
+
+		    1.6  A MARS................................. 7
+
+			 1.6.1	Az SPL ‚s a QUEUE............... 7
+
+		    1.7  A MICE csataprogram.................... 8
+
+
+
+	  2.  A COREWARS program................................ 9
+
+
+		    2.1  A program szolg ltat sai............... 9
+
+		    2.2  A csataprogram......................... 9
+
+		    2.3  A Debugger............................. 9
+
+		    2.4  A menrendszer......................... 10
+
+		    2.5  A MARS ‚s a REDCODE m–k”d‚se........... 13
+
+
+	  3.  IRODALOM.......................................... 15
+
+
+
+
+
+
+
+				     - 2 -
+
+
+
+	 1.  Mi is ez a Core War tulajdonk‚ppen ?
+
+
+	 1.1  Az alapt”rt‚net
+
+
+	      A  k”vetkez“  t”rt‚net  jutott  A.K.Dewdney  (a  Western
+	 Ontario University tan ra, a  Scientific  Amarican   Computer
+	 Recreations c¡m– cikksorozat nak egyik szerz“je) fl‚be :
+
+	      Egy nagy sz m¡t¢g‚plaborat¢rium egyik munkat rsa ¡rt egy
+	 Creeper nev– programot, amely semmi m st  nem	csin lt,  mint
+	 minden fut sa alkalm val l‚trehozta egy m solat t  a  mem¢ria
+	 egy szabad terlet‚n. A program a h l¢zaton  keresztl  £jabb
+	 ‚s £jabb g‚pekbe  jutott  be.	Egyre  t”bb  ‚rt‚kes  mem¢ri t
+	 foglalt el a laborat¢rium programjai ‚s adatai el”l,  m r-m r
+	 vesz‚lyeztetve a norm lis munka menet‚t. K”zben a szakemberek
+	 teljesen elvesztett‚k uralmukat a helyzet f”l”tt, ‚s £gy t–nt
+	 semmi lehet“s‚g sincs az elszabadult  program	megf‚kez‚s‚re.
+	 m ekkor valakinek  ‚rdekes  ment“”tlete  t madt.  rtak  egy
+	 m sik	programot,  amelyet  Reeper-nek  kereszteltek  el,  ‚s
+	 egyetlen feladata volt, hogy megtal lja ‚s t”r”lje az	”sszes
+	 Creeper-m solatot, majd miut n  nem  tal l  t”bbet,  v‚gezzen
+	 mag val is. Reeper megtette a mag ‚t,	‚s  a  laborat¢riumban
+	 ism‚t minden a norm lis ker‚kv g sban haladt tov bb.
+
+	      B r Dewdney t”bb lyukat is  felfedezett  a  t”rt‚netben,
+	 elhitte, mert el  akarta  hinni.  A  mem¢ria  s”t‚t  zugaiban
+	 tapogat¢z¢ ‚s	harcol¢  programok  beind¡tott k  fant zi j t,
+	 amelyben minden id“k egyik leg‚rdekesebb sz m¡t¢g‚pes	j t‚ka
+	 kezdett k”rvonalaz¢dni.
+
+
+
+	 1.2  A Core Wars szlet‚se
+
+
+	      1984-ben	David	Jones-szal,   Dewdney	egyik	lelkes
+	 di kj val kidolgozt k a r‚szleteket,  s  ¡gy  megszletett  a
+	 j t‚k amelyben csataprogramok bomb zz k egym st,  t mad sokat
+	 szenvednek el vagy kit‚rnek  azok  el”l  ‚s  ellent mad sokba
+	 mennek   t,  kijav¡tj k  megs‚rlt   r‚szeiket,   szapor¡tj k
+	 magukat ‚s aknamez“ket hagynak maguk m”g”tt mindenfel‚.
+
+	      Mindezt az‚rt, hogy ‚letk‚ptelenn‚ tegy‚k az  ellens‚ges
+	 csataprogramot a megszabott id“ letelt‚ig, ezzel ‚rve	el  a
+	 v‚gs“ gy“zelmet.
+
+	      A  j t‚kot  a  hajdani  sz m¡t¢g‚pek  core-nak  (magnak)
+	 nevezett m gnesgy–r–s szerkezet‚re utalva Core War -nak (azaz
+	 magh bor£nak) nevezt‚k  el,  mert  a  csataprogramok  sz m ra
+	 fenntartott k–zd“t‚r (ARENA) is egy nagy  gy–r–h”z  hasonl¡t,
+	 ahol  az  utols¢  mem¢riarekesz  folytonosan  csatlakozik  az
+	 els“h”z.
+
+	      A csataprogramok REDCODE	nyelven  ¡r¢dnak,  ‚s  a  MARS
+	 (Memory Array Redcode Simulator) teszi lehet“v‚ k–zdelmket.
+
+
+
+
+				     - 3 -
+
+
+	      Ma az  International  Core  Wars	Society  Kaliforni ban
+	 sz‚kel, ‚s a Bostoni Sz m¡t¢g‚p M£zeumban ‚vente rendezi  meg
+	 a Core Wars vil gbajnoks got.
+
+	      A   nevez‚s    felt‚tele	  az	ICWS-tags g,	b“vebb
+	 inform ci¢k‚rt a t rsas g titk r hoz lehet fordulni :
+
+			     Michael A. de la Maza
+				Secretary, ICWS
+			      10 Tumbleweed Drive
+				Irvine CA 92715
+
+
+	      Az International Core Wars Society igazgat¢ja :
+
+			       William R. Buckley
+				 Director, ICWS
+				5712  Kern Drive
+			 Huntington Beach CA 92649-4535
+
+
+	 1.3  A Csataprogram
+
+
+	      A csataprogramnak h rom megjelen‚si form ja van :
+
+	      1. A forr sk¢d, egy k”z”ns‚ges sz”vegfile, amely b rmely
+	 sz”vegszerkeszt“vel l‚rtehozhat¢.
+
+	      2. A t rgyk¢d, amit a  REDCODE  assembler  hoz  l‚tre  a
+	 forr sk¢db¢l,	ha  az	kiel‚g¡ti   a	REDCODE   szintaktikai
+	 k”vetelm‚nyeit.
+
+	      3. A programk¢d, a csataprogram  fut sk‚pes  form ja  az
+	 ARENA-ban. Ez kezdetben azonos a  t rgyk¢ddal,  amit  a  harc
+	 kezdet‚n a MARS helyez el a start-poz¡ci¢ra, k‚s“bb azonban a
+	 csataprogram	vagy   az   ellens‚g	 ltal	 tetsz“legesen
+	 megv ltoztathat¢.
+
+
+	      Mi a csataprogramot  forr sk¢d  form j ban  ¡rhatjuk  ‚s
+	 szerkeszthetjk.  A  forr sk¢d  sorokra  tagol¢dik.  A  sorok
+	 k‚tf‚l‚k lehetnek :  megjegyz‚s-sorok,  illetve  k¢dsorok.  A
+	 megjegyz‚s-sor  ";"-vel  kezd“dik,   ami   ut n   tetsz“leges
+	 megjegyz‚s  llhat.  Speci lis	megjegyz‚s-sor	az  res  sor,
+	 amellyel   csataprogramjainkat   tehetjk    tagoltt ,    j¢l
+	 olvashat¢v . A k¢dsor	cimk‚vel  kezd“dhet  (ha  a  sor  els“
+	 karaktere nem SPACE, akkor az cimk‚vel kezd“dik), ‚s egyetlen
+	 MARS-sz¢t tartalmaz. Speci lis  cimk‚k  a  START  ‚s  az  END
+	 cimk‚k. (A START cimk‚vel ell tott MARS sz¢ kapja a vez‚rl‚st
+	 a programk¢dban a harc kezdetekor, ‚s az END cimk‚n‚l  ll  le
+	 a REDCODE assembler a	forr sk¢d  ford¡t s val.)  A  MARS-sz¢
+	 szerkezete a forr sk¢dban a k”vetkez“ : mnemonic  (DAT,  MOV,
+	 JMP...),  "A"-argumentum,   ‚s   "B"-argumentum   sorrendben,
+	 SPACE-ekkel elv lasztva.
+
+	      Az argumentumok szerkezete  azonos  :  a	c¡mz‚si  m¢dot
+	 (#, ,$,@,<) k”veti egy cimke, vagy egy relat¡v c¡mhivatkoz s.
+
+	      A k¢dsorban a MARS-sz¢ ut n is  llhatnak megjegyz‚sek.
+
+
+				     - 4 -
+
+
+
+
+
+	 1.3.1	P‚lda szintaktikailag helyes forr sk¢dra :
+
+		   ; Ez egy szintaktikailag helyes
+		   ; csataprogram
+
+		   Innen      DAT	#7		    ; innen
+		   Ide	      DAT	#-1		    ; ide
+		   Loop       MOV	@-2	  <Ide	    ; masolunk
+		   Start      DJN	Loop	  Innen
+			      MOV	#-1	  @-3
+			      MOV	#7	  <Ide
+			      JMP	-10
+		   End
+
+
+	      Ez a program egy‚bk‚nt saj t  mag t  maga  el‚  m solja,
+	 be ll¡tja a m solat param‚tereit, ‚s   tadja  a  vez‚rl‚st  a
+	 m solatnak.  Vagyis  visszafel‚   v‚gigm szik	 az   ARENA-n,
+	 mindenhol saj tmag t hagyva. A  csataprogramok  k”zt  Creeper
+	 n‚ven megtal lhat¢.
+
+
+	     Itt kell megjegyezni, hogy b r a  csataprogramok  egym st
+	 gyilkolj k a mem¢ri ban, ‚s  saj t  maguk  m solatait	hozz k
+	 l‚tre	 mindenfel‚,   SEMMILYEN   k”rlm‚nyek	 k”z”tt    nem
+	 szabadulhatnak ki az ARENA-b¢l, hogy valamif‚le rosszindulat£
+	 f‚regk‚nt  vagy  v¡rusk‚nt  k rt  tegyenek  b rmiben  is.   A
+	 csataprogramok  a COREWARS programon  k¡vl  a  LEGCSEKLYEBB
+	 ‚letjelens‚gekre is k‚ptelenek.
+
+
+
+
+	 1.4  Az ARENA ‚s a MARS-sz¢
+
+
+	      Az ARENA a  mem¢ria  egy	k”rfolytonos  r‚sze,  amely  a
+	 csataprogramok sz m ra van f”nntartva k–zd“t‚rk‚nt.
+
+	      Az ARENA	8000  MARS-sz¢b¢l   ll.  A  MARS-sz¢, a  j t‚k
+	 mem¢ria-alapegys‚ge, jelenti az  ARENA  legkisebb,  k”zvetlen
+	 el‚r‚s– elemi r‚sz‚t, vagy egy csataprogram-utas¡t st,  amely
+	 a mnemoniknak megfelel“ k¢ddal, ‚s az argumentumaival	egytt
+	 egy MARS-sz¢n kap helyet.  Egy MARS-sz¢ 5 mez“b“l  ll :
+
+
+						     a p‚lda 3. sora :
+		   1.  Operation code			    MOV
+		   2.  "A" argumentum c¡mz‚si m¢dja          @
+		   3.  "A" argumentum mez“                  -2
+		   4.  "B" argumentum c¡mz‚si m¢dja          <
+		   5.  "B" argumentum mez“                  -1
+
+
+
+
+
+
+				     - 5 -
+
+
+	 1.5  A REDCODE
+
+
+	      A REDCODE egy speci lisan ehhez a j t‚khoz kifejlesztett
+	 programoz si nyelv. Ma a programokat  ltal ban  magas	szint–
+	 nyelveken ¡rj k (ilyenek pl.  a  Pascal,  a  "C",  a  Basic),
+	 amelyekben  a	programlista  j¢l  ‚rthet“  ‚s	olvashat¢,   a
+	 programoz¢ sz nd‚ka szinte angol nyelven k”vethet“. Miel“tt a
+	 sz m¡t¢g‚p v‚grehajtan  ezeket a programokat, el“bb  le  kell
+	 ford¡tsa a saj t g‚pi nyelv‚re, ami puszt n sz mk¢dokb¢l  ll.
+	 A sz mk¢d-nyelv ‚s a magas szint–  nyelvek  k”z”tt  foglalnak
+	 helyet az alacsony szint– nyelvek, mint p‚ld ul  az  assemby,
+	 ahol a sz mk¢dokat a programoz¢ sz m ra mnemonikokkal (r”vid,
+	 eml‚keztet“ szavakkal) teszik k”nnyebben megjegyezhet“v‚.  Az
+	 assembly-t a sz m¡t¢g‚pnek a v‚grehajt s el“tt m r  nem  kell
+	 olyan f rads gos munk val leford¡tania.  Az  alacsony	szint–
+	 nyelven ¡rt program tov bbi el“nyei,  hogy  az  fut s	k”zben
+	 megv ltoztathatja saj t k¢dj t, vagy ‚ppen  tm solhatja mag t
+	 egy m sik helyre.  A  REDCODE	legink bb  az  ilyen  alacsony
+	 szint– assembly nyelvekhez hasonl¡t.
+
+
+	 1.5.1	A REDCODE utas¡t sk‚szlete
+
+	 ÚÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+	 ³mnemonic³arg-ok ³		    m–k”d‚s		    ³
+	 ÃÄÄÄÄÄÄÄÄÅÄÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+	 ³  DAT   ³    B  ³ adat, nem v‚grehajthat¢ utas¡t s (bomba)³
+	 ³  MOV   ³ A  B  ³ A mozgat sa B-be			    ³
+	 ³  ADD   ³ A  B  ³ A hozz ad sa B-hez			    ³
+	 ³  SUB   ³ A  B  ³ A kivon sa B-b“l			    ³
+	 ³  JMP   ³ A	  ³ Ugr s A-ra				    ³
+	 ³  JMZ   ³ A  B  ³ Ugr s A-ra, ha B nulla		    ³
+	 ³  JMN   ³ A  B  ³ Ugr s A-ra, ha B nem nulla		    ³
+	 ³  DJN   ³ A  B  ³ B cs”kkent‚se eggyel, azt n JMN A B     ³
+	 ³  CMP   ³ A  B  ³ Ha A=B, akkor a k”v. utas¡t s  tugr sa  ³
+	 ³  SPL   ³ A	  ³ Vez‚rl‚smegoszt s A ‚s a k”v. ut. k”z”tt³
+	 ÀÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+	      Egy  utas¡t s  az  argumentumaival  egytt   alkot   egy
+	 MARS-sz¢t. Egy argumentum  ltal ban az ARENA c¡mz‚se  (ezal¢l
+	 csak a k”zvetlen (#) c¡mz‚s kiv‚tel). A  c¡mz‚s  k‚t  r‚szb“l
+	  ll : a c¡mz‚si m¢d, ‚s maga a c¡m.
+
+
+	 1.5.2	A c¡mz‚si m¢dok
+
+
+	      1. (#) k”zvetlen sz madat megad sa.  Ez  a  c¡mz‚si  m¢d
+	 csak a  MOV,  ADD,  SUB,  CMP	utas¡t sok  A  argumentum ban,
+	 illetve a DAT utas¡t s egyetlen B argumentum ban szerepelhet.
+	 Ennek	oka,  hogy  az	eg‚sz  j t‚k  az   ARENA-val   ‚s   az
+	 utas¡t sokkal egytt csak relat¡v c¡mz‚ssel zajlik, vagyis  a
+	 csataprogramok nem tudj k, hogy  az  ARENA-ban  pontosan  hol
+	 helyezkednek el,  csak  a  saj t  c¡mkh”z  k‚pest  relat¡van
+	 sz molhatnak.
+
+	      2. ($) k”zvetlen c¡m megad sa. Ilyenkor a m–veletet  nem
+	 az argumentummal v‚gezzk el, hanem  annak  a	MARS-sz¢nak  a
+	 tartalm val, ahov  az argumentum (relat¡van) mutat.
+
+
+				     - 6 -
+
+
+
+
+	      3. (@) k”zvetett	c¡m  megad sa.	Ilyenkor  a  m–veletet
+	 annak a MARS-sz¢nak  a  tartalm val  v‚gezzk,  amelyikre  az
+	 argumentum    ltal   (relat¡van)    mutatott	 MARS-sz¢    B
+	 agumentum-mezeje (relat¡van) mutat.
+
+	      4.  (<)  k”zvetett  c¡m,	‚s   automatikus   cs”kkent‚s.
+	 Ugyanaz, mint az el“bb (@),  csak  miel“tt  a	c¡mkisz mol st
+	 elv‚gezzk,  a  k”ztes   MARS-sz¢   B	 argumentum t	eggyel
+	 cs”kkentjk.
+
+
+	      A k”zvetlen adat megad sa (#) nem csak annyiban t‚r el a
+	 t”bbi c¡mz‚si m¢dt¢l, hogy itt nincs mit relat¡van ‚rtelmezni
+	 (m¡g a t”bbit csak £gy szabad), hanem	egy  ‚rdekess‚ggel  is
+	 b¡r. Ha a MOV vagy a CMP utas¡t s  A  argumentuma  k”zvetlen,
+	 akkor csak az az  egy	sz madat  mozog  a  B   ltal  mutatott
+	 megfel“  MARS-sz¢   B	 arg-mezej‚be	(illetve   a   CMP-n‚l
+	 hasonl¡t¢dik vele), m¡g ha nem k”zvetlen  akkor  az  A   ltal
+	 mutatott MARS-sz¢ mind az ”t mezeje mozog a B  ltal  mutatott
+	 MARS-sz¢  ”t  mezej‚be  (ill.	 hasonl¡todik).   gy	ny¡lik
+	 lehet“s‚g nem csak eg‚sz MARS-szavakat mozgatni, hanem  egyes
+	 MARS-szavaknak csak  a  B  mezej‚t  megv ltoztatni  (l sd  1.
+	 c¡mz‚si p‚lda).
+
+
+
+
+	 1.5.3	N‚h ny c¡mz‚si p‚lda
+
+
+	 ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿	  ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+	 ³ c¡m	³    MARS-sz¢	    ³	  ³ c¡m  ³    MARS-sz¢	     ³
+	 ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´	  ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+	 ³ 374	³  MOV  #21  509   ³ --> ³ 374  ³   MOV  #21  509   ³
+	 ³ ...	³      ...	    ³	  ³ ...  ³	...	     ³
+	 ³ 883	³   JMN   11   20   ³	  ³ 883  ³   JMN   11	21   ³
+	 ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ	  ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+	 ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿	  ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+	 ³ c¡m	³    MARS-sz¢	    ³	  ³ c¡m  ³    MARS-sz¢	     ³
+	 ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´	  ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+	 ³ 099	³   DAT       #101  ³	  ³ 099  ³   DAT       #101  ³
+	 ³ 100	³  MOV   0   @-1   ³ --> ³ 100  ³   MOV   0   @-1   ³
+	 ³ ...	³      ...	    ³	  ³ ...  ³ 	...	     ³
+	 ³ 200	³   Ak rmi is	    ³	  ³ 200  ³   MOV   0   @-1   ³
+	 ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ	  ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+	 ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿	  ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+	 ³ c¡m	³    MARS-sz¢	    ³	  ³ c¡m  ³    MARS-sz¢	     ³
+	 ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´	  ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+	 ³ 7000 ³   DAT       #3    ³	  ³ 7000 ³   DAT       #2    ³
+	 ³ 7001 ³  ADD  <-1  @1    ³ --> ³ 7001 ³   ADD  <-1  @1    ³
+	 ³ 7002 ³   DAT      #1000  ³	  ³ 7002 ³  DAT      #1000  ³
+	 ³ ...	³      ...	    ³	  ³ ...  ³	...	     ³
+	 ³   2	³   CMP   #3  50    ³	  ³   2  ³   CMP   #3  1050  ³
+	 ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ	  ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+
+
+
+				     - 7 -
+
+
+	 ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿	  ÚÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+	 ³ c¡m	³    MARS-sz¢	    ³	  ³ c¡m  ³    MARS-sz¢	     ³
+	 ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´	  ÃÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+	 ³ 7500 ³   SUB  #30  @1000 ³	  ³ 7500 ³   SUB  #30  @998  ³
+	 ³ 7501 ³		    ³ --> ³ 7501 ³		     ³
+	 ³ 7502 ³  DJN  <-2  <-2   ³	  ³ 7502 ³   DJN  <-2  <-2   ³
+	 ³ 7503 ³		    ³	  ³ 7503 ³		     ³
+	 ³ ...	³      ...	    ³	  ³ ...  ³	...	     ³
+	 ³  500 ³   MOV   0    1    ³	  ³  500 ³  MOV   0	0    ³
+	 ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ	  ÀÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+
+
+
+
+	      Ha a c¡mz‚si m¢dot jel”l“ szimb¢lum elmarad, akkor a c¡m
+	 alap‚rtelmez‚sk‚nt k”zvetlen (relat¡v) c¡mk‚nt ($) ‚rt‚kel“dik.
+
+	      Maga a c¡m REDCODE-ban egy -8000..8000 intervallumba es“
+	 eg‚sz, vagy egy (relat¡v) cimkehivatkoz s.
+
+
+
+
+	 1.6  A MARS
+
+
+	      A Memory Array Redcode Simulator l‚nyeg‚ben a processzor
+	 a  j t‚kban.  A  REDCODE  assembler   ltal   a   forr sk¢db¢l
+	 l‚trehozott t rgyk¢dot  ez  helyezi  el  az  ARENA  megfelel“
+	 startpoz¡ci¢iba, ‚s teszi ‚l“v‚ a v‚grehajt sa  ltal. A  MARS
+	 igazs gosan osztja  meg  mag t  a  k‚t  csataprogram  k”z”tt,
+	 vagyis els“ l‚p‚sben az egyik egy MARS-szav t	dolgozza  fel,
+	 ‚s hajtja  v‚gre,  a  m sodik	l‚p‚sben  a  m sik‚t,  ‚s  ¡gy
+	 tov bb... gy a j t‚k v‚g‚re biztosan	mindk‚t  oldal	azonos
+	 id“t haszn lhatott fel.
+
+
+	      Ma  az  AMRAN  Software  (5712  Kern  Drive,  Huntington
+	 Beach, California)  rendszer‚t  ‚s  IBM  650-es  sz m¡t¢g‚pet
+	 haszn lnak a vil gbajnoks g lebonyol¡t s hoz.
+
+
+
+	 1.6.1	Az SPL ‚s a QUEUE
+
+
+	      A  REDCODE  egyik  leg‚rdekesebb	utas¡t sa  az  SPL  A,
+	 amelyik megosztja a vez‚rl‚st az A  ltal mutatott, ‚s az  SPL
+	 ut ni utas¡t s  k”z”tt.  Ez  teszi  lehet“v‚  a  csataprogram
+	 szaporod s t, s ¡gy egyszerre t”bb  gon val¢ fut s s t.
+
+
+	      A MARS a csataprogram  fut¢   gait  a  QUEUE-ban	tartja
+	 nyilv n. Egy csataprogram QUEUE-j nak	hossza	legf”ljebb  64
+	 lehet,  vagyis  ennyi	fut¢  program ga  lehet  egyszerre  az
+	 ARENA-ban.
+
+
+
+
+				     - 8 -
+
+
+
+
+
+	      A MARS a csataprogram  gait sorban hajtja v‚gre,	vagyis
+	 ha az A programnak k‚t  ga van (A1, A2), a B-nek pedig  h rom
+	 (B1, B2, B3), akkor a MARS a k”vetkez“ sorrendben osztja ki a
+	 vez‚rl‚st : A1, B1, A2, B2, A1, B3, A2, B1, A1, B2,  ‚s  ¡gy
+	 tov bb... Vil gos teh t, hogy ¡ly m¢don egy h£sz program gb¢l
+	  ll¢ program h£sszor lassabb egy egyetlen  gb¢l  ll¢n l.
+
+
+
+
+	 1.7  A MICE csataprogram
+
+
+	      Az 1985-”s vil gbajnoks g gy“ztese a Chip Wendell   ltal
+	 ¡rt MICE (egerek) nev– csataprogram :
+
+		   Ptr	      DAT	#0
+		   Start      MOV	#12	  Ptr
+		   Loop       MOV	@Ptr	  <Label
+			      DJN	Loop	  Ptr
+			      SPL	@Label
+			      ADD	#653	  Label
+			      JMZ	Start	  Ptr
+		   Label      DAT	#833
+
+
+	      A MICE m–k”d‚se a k”vetkez“ ( saj t mag t  lem solja  az
+	 ARENA egy t voli pontj ra (DJN ciklus), majd a  m solatot  is
+	 bejegyzi a QUEUE-j ba (SPL).  Ezekut n,  ha  m‚g  nem	kapott
+	 tal latot,  akkor   az   anyaprogram	tov bb	 folytatja   a
+	 szapor¡t st (JMZ), kl”nben pedig ink bb meghal, mintsem  egy
+	 megs‚rlt p‚ld ny foglalja a helyet a QUEUE-ban  a  rendk¡vl
+	 szapora eg‚r”z”n friss, ‚leter“s egyedei el”l.
+
+	      A l tsz¢lag csak v‚dekez“ program igen hat‚kony fegyvere
+	 a mag val egytt lem solt 5 MARS-sz¢nyi farok (hisz  12  sz¢t
+	 mozgat, maga pedig csak 7 hosszus g£), amely  c‚lszer–en  DAT
+	 utas¡t sokb¢l  ll¢ aknamez“.
+
+	      Ezzel  el  is  ‚rkeztnk	az   ellens‚ges   csataprogram
+	 elpuszt¡t s nak egyetlen m¢dj hoz. El kell teh t  ‚rni,  hogy
+	 az   ellenf‚l	 ”sszes   program ga   v‚grehajthatatlan   DAT
+	 utas¡t sra fusson. Ekkor a  MARS  a  halott   gat  kiveszi  a
+	 DAT-ra futott program QUEUE-j b¢l, s  ha  az  ezzel  kirlt,
+	 akkor ez a program v‚gleg elvesztette a k–zdelmet.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+				     - 9 -
+
+
+
+
+	 2.  A COREWARS program
+
+
+
+
+	 2.1  A program szolg ltat sai
+
+
+	      A COREWARS program legal bb 256 Kb mem¢ri val rendelkez“
+	 ‚s MS DOS-t  haszn l¢	IBM  PC-AT,  vagy  azzal  kompatibilis
+	 sz m¡t¢g‚pekre k‚szlt.
+
+
+	      A COREWARS program szolg ltat sai a k”vetkez“k :
+
+	 Csataprogramok l‚trehoz sa, szerkeszt‚se (editor)
+	 Lemezre ment‚se ‚s v laszt s a m r megl‚v“k k”zl,
+	 Csataprogramok leford¡t sa (REDCODE assembler)
+	 Csataprogramok k–zdelm‚nek lebonyol¡t sa (MARS)
+	 A MARS param‚tereinek meghat roz sa (*)
+	 A harc ‚s az ARENA tartalm nak nyomonk”vet‚se (DEBUGGER)
+	 A harc megjelen¡t‚se (Hercules k rtya eset‚n grafikusan is)
+	 E lehet“s‚gek kihaszn l s nak menrendszerrel val¢ t mogat sa
+
+
+	      (*) Meghat rozhat¢k a  v‚grehajt s  k”rlm‚nyei  a  MARS
+	 sz m ra. gy elkerlhet“ a j t‚kban rejl“ ‚rdekes lehet“s‚gek
+	 indokolatlan lesz–k¡t‚se, amelyet a ICWS  alap‚rtelmez‚seinek
+	 merev alkalmaz sa okozna.
+
+
+
+	 2.2  A csataprogram
+
+
+	      A csataprogram forr sk¢dja  egy  k”z”ns‚ges  sz”vegfile,
+	 amelynek  ki	kell   el‚g¡tenie   a	REDCODE   szintaktikai
+	 szab lyait. Egy csataprogram-file kiterjeszt‚se  h rom  space
+	 (vagyis semmi), a hossza nem haladhatja meg 2000 byte-ot,  ‚s
+	 a benne l‚v“ sorok nem lehetnek hosszabbak 80 karaktern‚l.
+
+
+
+	 2.3  A Debugger
+
+
+	      A program igaz n nagy ereje a Debuggerben van. Az  ARENA
+	 mindenkori  tartalm t	‚s  a  fut¢  programr‚szleteket  fut s
+	 k”zben nyomonk”vethetjk. Ez  a  csataprogram-fejleszt‚s  egy
+	 nagyon k‚nyelmes, ‚s hat‚kony m¢dja. Nem kell	t”bb‚  pap¡ron
+	 sz molgatnunk, ‚s hosszadalmasan  hib t  keresnnk,  amire  a
+	 csataprogram-szerz“k (k”ztk  Keleti Tam s,  ELTE  Matematika
+	 szak) eddig panaszkodtak.
+
+
+	      A debuggert az (1.alm 2)-vel, vagy a MARS fut sa	k”zben
+	 az ESC billenty–vel lehet ki-be kapcsolni.
+
+
+
+				     - 10 -
+
+
+
+	      A debugger k‚tf‚le nyomonk”vet‚st tesz lehet“v‚.
+
+	      1.  L thatjuk  a	k‚t  csataprogram  ‚ppen  fut¢	 g nak
+	 ARENA-beli k”rnyezet‚t, ‚s a k‚t csataprogram QUEUE-j t.
+
+	      2.  H rom  ablakot  nyithatunk  az   ARENA   tetsz“leges
+	 r‚sz‚re. Az ablakokban UP, DOWN, PG-UP, PG-DOWN  mozoghatunk,
+	 HOME-ra az INSTRUCTION  POINTER  k”rnyezet‚t  kapjuk,	END-re
+	 pedig tetsz“legesen pozicion lhatjuk az ablakot egy ARENA-c¡m
+	 megad s val. Az ablakok k”zt LEFT, RIGHT mozoghatunk.
+
+	      A DEBUG m¢dot a TAB billenty– v ltja, megn‚zni az  ar‚na
+	 teljes  tartalm t  pedig  a  fut s  id“leges  megszak¡t s val
+	 tudjuk ( ENTER - f“men 5 ).
+
+
+
+	 2.4  A menrendszer
+
+
+	      Ind¡t skor a COREWARS a f“menvel  jelentkezik,  melynek
+	 opci¢i :
+
+		 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»
+		 º First battle program  º (f“men 1)
+		 ÌÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹
+		 º Second battle program º (f“men 2)
+		 ÌÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹
+		 º Mars setup		 º (f“men 3)
+		 ÌÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹
+		 º Continue execution	 º (f“men 4)
+		 ÌÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹
+		 º Stop execution	 º (f“men 5)
+		 ÌÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹
+		 º Exit COREWARS	 º (f“men 6)
+		 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼
+
+
+
+
+	      (f“men 1)   First battle program
+	      (f“men 2)   Second battle program
+	      ÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ
+
+	      az   els“   k‚t	f“men-opci¢   azonos,	 feledatuk   a
+	 csataprogramok   (   forr ssz”vegek   )   file-kezel‚se    ‚s
+	 szerkeszt‚se. Ehhez egy alment kapunk :
+
+		 ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+		 ³ File 	       ³   (1.alm 1)
+		 ³ Find 	       ³   (1.alm 2)
+		 ³ Edit 	       ³   (1.alm 3)
+		 ³ Save 	       ³   (1.alm 4)
+		 ³ Steps at a time     ³   (1.alm 5)
+		 ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+
+
+
+
+				     - 11 -
+
+
+	      (1.alm 1)   File
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      K‚r egy szab lyos MS-DOS file-nevet  melynek  nem  lehet
+	 kiterjeszt‚se.
+	 Ha  ilyen  file  l‚tezik,  ‚s	 lehet	 csataprogram,	 akkor
+	 beolvassa. Ha nem l‚tezik,  akkor  l‚trehoz  egyet  (	nem  a
+	 lemezen ! ).
+
+	      (1.alm 2)   Find
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      Megkeresi  az  ”sszes  csataprogramot  a	lemezen,   ‚s
+	 lehet“v‚ teszi a v laszt st k”zlk.
+
+
+	      (1.alm 3)   Edit
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      A     csataprogram     szerkeszt‚se     egy     egyszer–
+	 sz”vegszerkeszt“vel, kil‚p‚s ESC billenty–vel.
+
+
+	      (1.alm 4)   Save
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      Lemezre menti a csataprogramot.  Ha  az  m r  l‚tezik  a
+	 lemezen, akkor megk‚rdezi, hogy f”ll¡rja-e (	igenl“	v lasz
+	 csak az "y" billenty– ).
+
+
+	      (1.alm 5)   Steps at a time
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+	      Itt adhatjuk meg, hogy a MARS   ltal  programra  osztott
+	 ¢ratemben a program  h ny  l‚p‚st  hajtson  v‚gre.  Ezzel  a
+	 lehet“s‚ggel befoly solhatjuk	a  csataprogramok  es‚lyeit  a
+	 harc v‚gkimenetel‚re n‚zve.
+	 ( Ez a sz m csak egy jegy– lehet. )
+
+
+	      1. almenb“l val¢ kil‚p‚s :
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      ESC  billenty–,  amelynek  hat s ra  a  REDCODE	r”gt”n
+	 leford¡tja a csataprogramot,  ‚s  hiba  eset‚n  megkapjuk  az
+	 assembler zeneteit.
+
+
+	      (f“men 3)   Mars setup
+	      ÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ
+
+	      Itt  ll¡thatjuk be a  v‚grehajt s  k”rlm‚nyeit,	amihez
+	 alment kapunk :
+
+		 ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+		 ³ Reset arena		     ³	 (2.alm 1)
+		 ³ Debug	      On/Off ³	 (2.alm 2)
+		 ³ Die on enemy word  On/Off ³	 (2.alm 3)
+		 ³ Max lenght of queue	  32 ³	 (2.alm 4)
+		 ³ Number of steps    300000 ³	 (2.alm 5)
+		 ³ Start positions    Random ³	 (2.alm 6)
+		 ³ Counting down      On/Off ³	 (2.alm 7)
+		 ³ State	      On/Off ³	 (2.alm 8)
+		 ³ Graphic display    On/Off ³	 (2.alm 9)
+		 ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+				     - 12 -
+
+
+
+
+	      (2.alm 1)   Reset arena
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      T”rli   az   ARENA-t   ‚s   £jra	 elhelyezi   benne   a
+	 csataprogramok eredetij‚t.
+
+
+	      (2.alm 2)   Debug  on/off
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      On   ll sn l  a  MARS  minden  l‚p‚s   el“tt   megnyitja
+	 sz munkra a DEBUG ablakait. a MARS fut sa k”zben  a  DEBUG-ot
+	 ESC-el kapcsolhatjuk ki-be.
+
+
+	      (2.alm 3)   Die on enemy word  on/off
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      On  ll sn l a  MARS  ha  egy  csataprogram  v‚grehajt sa
+	 sor n a m sik	 ltal  birtokolt  MARS-sz¢ra  fut,  akkor  azt
+	 DAT-k‚nt ‚rtelmezi, off  ll sn l pedig v‚grehajtja  (	az
+	 ICWS alap‚rtelmez‚se a v‚grehajt s ).
+
+
+	      (2.alm 4)   Max lenght of queue
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      Itt  megadhatjuk	a  csataprogramok   gainak   maxim lis
+	 sz m t.
+
+
+	      (2.alm 5)   Number of steps
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      Counting down on (2.alm 7)  ll sn l a MARS  ilyen  sz m£
+	 elemi l‚p‚s ut n ‚rt‚kel eredm‚nyt. Maximuma 650ezer .
+
+	      (2.alm 6)   Start positions  Random / Facing
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      Random   ll sn l	a  MARS  v‚letlenl   helyezi	el   a
+	 csataprogramokat  az  ARENA-ban  a  harc  kezdetekor,	Facing
+	  ll sn l  viszont  "szemben"  egym ssal,  a  0.  ‚s  a  4000.
+	 poz¡ci¢ra. az ICWS alap‚rtelmez‚se a v‚letlen elhelyez‚s.
+
+	      (2.alm 7)   Counting down  on/off
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      On  ll sn l a MARS a Number  of  steps  (2.alm  5)  -ben
+	 megv lasztott	sz mb¢l  visszasz ml l,   ‚s   ha   elfogyott,
+	 kimerev¡ti az  ll st.
+
+	      (2.alm 8)   State  on/off
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      On    ll sn l   a   MARS	 minden   l‚p‚sn‚l   jelzi   a
+	 csataprogramok   ltal	elfoglalt   MARS-szavak   sz m t,   ‚s
+	 Counting down on (2.alm 7)  ll sn l  a  sz ml l¢  pillanatnyi
+	 ‚rt‚k‚t.
+
+	      (2.alm 9)   Graphic display  on/off
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      Off  ll sn l a  harc  karakteresen  jelenik  meg,  minden
+	 MARS-sz¢-tetr d egy  poz¡ci¢val  reprezent lva,  On   ll sn l
+	 pedig	grafikusan  mind  a  8000  MARS-sz¢t  l thatjuk.  Csak
+	 Hercules k rtya eset‚n lehet On  ll sba kapcsolni.
+
+
+				     - 13 -
+
+
+
+
+	      2. almenb“l val¢ kil‚p‚s :
+	      ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+	      ESC billenty–vel.
+
+
+
+	      (f“men 4)   Continue execution
+	      ÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ
+	      Folytatja a MaRS fut s t, amelyet Stop execution (f“men
+	 5)-tel lehet megszak¡tani.
+
+
+	      (f”men 5)   Stop execution
+	      ÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ
+	      Megszak¡tja a MARS fut s t. Continue  execution  (f“men
+	 4) automatikusan ide  ll¡tja a menu highlight-ot, ¡gy a  MARS
+	 fut sa k”zben egyszer–en ENTER-rel v laszthat¢.
+
+
+	      (f“men 6)   Exit COREWARS
+	      ÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ
+	      Kil‚p‚s a COREWARS programb¢l.
+
+
+
+
+	      Lehet“s‚gnk   van   tov bb    a	 program    ablakainak
+	 tetsz“leges  trendezes‚r‚re. Ha az ablakok  megjelen‚sekor  a
+	 Scroll Lock-ot  bekapcsoljuk,	akkor  azok  a	k¡v nt	helyre
+	 mozgathat¢k.
+
+
+
+
+	 2.5  a MARS ‚s a REDCODE m–k”d‚se
+
+
+
+	      a MARS utas¡t sv‚grehaj si algoritmusa :
+
+
+	      1. Instruction fetch
+	 a  soron  k”vetkez“  MARS-sz¢	 beolvas sa   az   Instruction
+	 Register-be.
+
+	      2. Effective operand evaluation
+	 a mozgatand¢ c¡mek ‚s tartalmak meghat roz sa
+
+	      3. auto-decrement
+	 a megfelel“ c¡m ‚s tartalom cs”kkent‚se, ha szks‚ges.
+
+	      4. Instruction execution
+	 az Instruction Register-ben l‚v“ utas¡t s v‚grehajt sa.
+
+	      5. Ciklus v‚ge
+	 K”vetkez“ j t‚kos k”vetkez“ program g nak meght roz sa
+
+
+
+
+				     - 14 -
+
+
+
+
+
+	      a h rommenetes REDCODE assembler :
+
+
+	      1. Minden kisbet– naggy  konvert l sa, ‚s  az  illeg lis
+	 karakterek sz–r‚se.
+
+	      2. a cimk‚k olvas sa, ‚s a szimb¢lumt bla elk‚sz¡t‚se.
+
+	      3. a tulajdonk‚ppeni ford¡t s, a t rgyk¢d el“ ll¡t sa.
+
+
+
+	 3.  IRODALOM
+
+
+	      Scientific American  - 1984. may
+	      Scientific American  - 1985. march
+	      Scientific American  - 1987. january
+
+	      Tudom ny - 1987. m rcius
+	      Tudom ny - 1989. m jus
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		A COREWARS program a Budapesti M–szaki Egyetem
+		Villamosm‚rn”ki Kar, Informatika szak n k‚szlt.
+		A herkules grafik t Halvaksz Zolt n k‚sz¡tette.
+
+
+				Csurgay Peter, Budapest 1990.m jus 11.
+				   Tanacshaz utca 17.
+				   Budapest, Hungary H-1215
+				   Phone: (36-1) 277-5616
+
+
+
+				     - 15 -
+

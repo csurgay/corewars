@@ -1,0 +1,79 @@
+
+;-----------------------------------
+;	 Interrupt handler	   ;
+;-----------------------------------
+
+CW_INT		PROC	FAR
+CW_INT_START:
+		CLI
+		PUSHF
+		pusham
+		INT	0FFH	; original 09h keyboard interrupt
+		CLI
+		KEYBRD	KBD_LDABUTTON
+		CLI
+		JZ	CW_INT_EXIT
+		MOV	CS:KEY_PRESS, YES
+		KEYBRD	KBD_GETABUTTON
+		CLI
+		CMP	AH, KEY_F1
+		JNZ	GO_CW_INT_01
+		INC	CS:STATUS
+		AND	CS:STATUS, 1
+		JMP	CW_INT_EXIT
+GO_CW_INT_01:	CMP	AH, KEY_ESC
+		JNZ	GO_CW_INT_02
+		INC	CS:DEBUG
+		AND	CS:DEBUG, 1
+		JMP	CW_INT_EXIT
+GO_CW_INT_02:	CMP	AH, KEY_ENTER
+		JNZ	CW_INT_EXIT
+		MOV	CS:ENTER_PRESS, YES
+CW_INT_EXIT:	popam
+		POPF
+		STI
+		RET	2
+CW_INT		ENDP
+
+ENTER_PRESS	DB	?
+KEY_PRESS	DB	?
+STATUS		DB	?
+DEBUG		DB	?
+
+STEAL_INT	PROC		; 09h -> ffh ,	own int -> 09h
+		CLI
+		pusham
+		PUSH	DS
+		PUSH	ES
+		DOSCALL DOS_RDINT, 09
+		CLI
+		MOVDW	INT_HI, INT_LO, ES, BX
+		MOVDW	DS, DX, INT_HI, INT_LO
+		DOSCALL DOS_WRINT, 0ffH
+		CLI
+		MOVE	DS, CS
+		LEA	DX, CW_INT_START
+		DOSCALL DOS_WRINT, 09
+		CLI
+		POP	ES
+		POP	DS
+		popam
+		STI
+		RET
+STEAL_INT	ENDP
+
+
+RECONS_INT	PROC		; original 09h -> 09h int
+		CLI
+		pusham
+		PUSH	DS
+		MOVDW	DS, DX, INT_HI, INT_LO
+		DOSCALL DOS_WRINT, 09
+		CLI
+		POP	DS
+		popam
+		STI
+		RET
+RECONS_INT	ENDP
+
+

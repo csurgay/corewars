@@ -1,0 +1,58 @@
+A sz m¡t¢g‚pes v¡rusok megjelen‚se ‚s szaporod sa 1984-ben egy igen ‚rdekes
+j t‚k megalkot s ra inspir lta A.K.Dewdney-t, a Scientific American c.
+foly¢irat Computer Recreations (sz m¡t¢g‚pes ‚szj t‚k) rovat nak
+szerkeszt“j‚t.
+
+Ebben a j t‚kban csataprogramok k–zdenek egym ssal, amelyeket egy
+assembly-szer– nyelven (REDCODE) kell meg¡rni.	Az a gy“ztes, aki az eg‚sz
+mem¢ria f”l”tt megszerzi az uralmat, ‚s az ellenf‚l ”sszes program g t
+‚letk‚ptelenn‚ teszi.
+
+Ennek ‚rdek‚ben a csataprogramok bomb zz k egym st, t mad sokat szenvednek
+el vagy kit‚rnek azok el”l ‚s ellent mad sokba mennek  t, kijav¡tj k
+megs‚rlt r‚szeiket, szapor¡tj k magukat ‚s aknamez“ket hagynak maguk
+m”g”tt mindenfel‚.
+
+A j t‚kot a hajdani sz m¡t¢g‚pek core-nak (magnak) nevezett m gnesgy–r–s
+szerkezet‚re utalva Core War-nak (azaz magh bor£nak) nevezt‚k el, mert a
+csataprogramok sz m ra fenntartott k–zd“t‚r (ARENA) is egy nagy gy–r–h”z
+hasonl¡t, ahol az utols¢ mem¢riarekesz folytonosan csatlakozik az els“h”z.
+
+A j t‚knak r”vid id“n bell olyan sikere lett, hogy megalakult az
+International Core Wars Society, ‚s m‚g 1985-ben a Bostoni Sz m¡t¢g‚p
+M£zeumban megrendezt‚k az els“ nemzetk”zi vil gbajnoks got.
+
+Itt kell megjegyezni, hogy b r a csataprogramok egym st gyilkolj k a
+mem¢ri ban, ‚s saj t maguk m solatait hozz k l‚tre mindenfel‚, SEMMILYEN
+k”rlm‚nyek k”z”tt nem szabadulhatnak ki az ARENA-b¢l, hogy valamif‚le
+rosszindulat£ f‚regk‚nt vagy v¡rusk‚nt k rt tegyenek b rmiben is.  A
+csataprogramok a COREWARS programon k¡vl a LEGCSEKLYEBB ‚letjelens‚gekre
+is k‚ptelenek.
+
+ A REDCODE utas¡t sk‚szlete
+ÚÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+³mnemonic³arg-ok ³	    m–k”d‚s			   ³
+ÃÄÄÄÄÄÄÄÄÅÄÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´
+³  DAT	 ³    B  ³ adat, nem v‚grehajthat¢ utas¡t s (bomba)³
+³  MOV	 ³ A  B  ³ A mozgat sa B-be			   ³
+³  ADD	 ³ A  B  ³ A hozz ad sa B-hez			   ³
+³  SUB	 ³ A  B  ³ A kivon sa B-b“l			   ³
+³  JMP	 ³ A	 ³ Ugr s A-ra				   ³
+³  JMZ	 ³ A  B  ³ Ugr s A-ra, ha B nulla		   ³
+³  JMN	 ³ A  B  ³ Ugr s A-ra, ha B nem nulla		   ³
+³  DJN	 ³ A  B  ³ B cs”kkent‚se eggyel, azt n JMN A B	   ³
+³  CMP	 ³ A  B  ³ Ha A=B, akkor a k”v. utas¡t s  tugr sa  ³
+³  SPL	 ³ A	 ³ Vez‚rl‚smegoszt s A ‚s a k”v. ut. k”z”tt³
+ÀÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+A r‚szletes le¡r s, a COREWARS program (mely lehet“v‚ teszi a
+csataprogramok szerkeszt‚s‚t, harc t, ‚s debugol s t), valamint n‚h ny
+furfangos csataprogram (k”ztk az 1985-”s vil gbajnok MICE) a m gneslemezes
+mell‚kleten megtal lhat¢.
+
+					    Csurgay P‚ter
+					    Tanacshaz utca 17.
+					    Budapest, Hungary H-1215
+					    Phone: (36-1) 277-5616
+
+

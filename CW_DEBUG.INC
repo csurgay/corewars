@@ -1,0 +1,397 @@
+
+
+;-----------------------------------------------
+;	    MARS system-debugger	       |
+;-----------------------------------------------
+;------------------------------------------------------------------------------
+ARENA_DUMP	MACRO	WINDOW, DUMP_STRT, PLAYER	; dumps one window
+			MOVE	A_DUMP_START, DUMP_STRT ; from ARENA
+			MOVE	DUMP_PLAYER, PLAYER
+			WOPEN	WINDOW
+			LEA	BX, WINDOW
+			CALL	ARENA_DUMP_SR
+		ENDM
+
+;------------------------------------------------------------------------------
+ARENA_DUMP_SR	PROC
+		pusham
+		MOV	DI, DUMP_PLAYER   ;
+		MOV	DL, SIGN[DI]	  ;
+		MOV	AX, [BX]	  ;  sign of player
+		MOV	CX, [BX+2]	  ;
+		INC	AL		  ;
+		ADD	CL, 2		  ;
+		CUR_POS AL, CL		  ;
+		DOSCALL DOS_STWRCH	  ;
+		MOV	DI, [BX]		;
+		ADD	DI, 3			;
+		MOV	AX, DI			;
+		SHL	DI, 1			; left up corner of window
+		shl    di,1
+		shl    di,1
+		ADD	DI, AX			;
+		ADD	DI, AX			;
+		SHL	DI, 1			;
+		shl    di,1
+		shl    di,1
+		shl    di,1
+		ADD	DI, [BX+2]		;
+		ADD	DI, [BX+2]		;
+		ADD	DI, 4			;
+
+		MOV	CX, [BX+4]
+		SUB	CX, 4
+LOOP_A_DUMP:	MOV	BX, A_DUMP_START
+		ADD	BX, A_LE-7
+		ROLL	BX, A_LE
+		MOV	SI, BX
+		SHL	SI, 1
+		shl    si,1
+		shl    si,1
+		MOV	DL, ARENA_B[SI+MW_HEAD]
+		MOVE	ES, SCR_SEGM
+		MOV	byte ptr ES:[DI], DL	    ; sign of player
+		ADD	DI, 4
+		WRNUM_2SCR BX, DI
+		ADD	DI, 12
+		MOV	DH, ''                     ; sign of MYPC
+		CMP	BX, MYPC
+		JZ	GO_MD_41
+		MOV	DH, ' '
+GO_MD_41:	MOV	BL, ARENA_B[SI+MW_HEAD+1]   ;
+		XOR	BH, BH			    ;
+		SHL	BX, 1			    ;
+		shl    bx,1
+		MOVE	ES, SCR_SEGM		    ; command
+		MOV	byte ptr ES:[DI-12], DH     ;
+		CMP	DL, 0			    ;	if one's own
+		JZ	GO_MD_42		    ;
+		MOVEB	ES:[DI], COMMANDS[BX]	    ;
+		MOVEB	ES:[DI+2], COMMANDS[BX+1]   ;
+		MOVEB	ES:[DI+4], COMMANDS[BX+2]   ;
+GO_MD_42:	MOVE	ES, MYARENA
+		SHR	BX, 1
+		shr    bx,1
+		MOV	BP, BX
+		ADD	DI, 8			       ;
+		MOV	DX, ARENA[SI+AD_MODE]	       ;
+		XOR	BH, BH			       ;
+		CMP	BP, 0			       ;
+		JZ	ONLY_B_FIELD		       ;
+		MOV	BL, DH			       ; arguments
+		MOV	AX, ARENA[SI+A_FIELD]	       ;
+		CALL	DEB_WRNUM_2SCR		       ;
+ONLY_B_FIELD:	ADD	DI, 12			       ;
+		CMP	BP, 4			       ;
+		JZ	ONLY_A_FIELD		       ;
+		CMP	BP, 9			       ;
+		JZ	ONLY_A_FIELD		       ;
+		MOV	BL, DL			       ;
+		MOV	AX, ARENA[SI+B_FIELD]	       ;
+		CALL	DEB_WRNUM_2SCR		       ;
+
+ONLY_A_FIELD:	ADD	DI, 160-36
+		INC	A_DUMP_START
+		ROLL	A_DUMP_START, A_LE
+		DEC	CX
+		JZ	A_DUMP_EXIT
+		JMP	LOOP_A_DUMP
+
+A_DUMP_EXIT:	popam
+		RET
+ARENA_DUMP_SR	ENDP
+
+;------------------------------------------------------------------------------
+QUEUE_DUMP	MACRO	WINDOW, DUMP_START, DUMP_END, PLAYER  ;dumps one window
+			MOVE	Q_DUMP_START, DUMP_START      ; from QUEUE
+			MOVE	Q_DUMP_END, DUMP_END
+			MOVE	DUMP_PLAYER, PLAYER
+			WOPEN	WINDOW
+			LEA	BX, WINDOW
+			CALL	QUEUE_DUMP_SR
+		ENDM
+
+;------------------------------------------------------------------------------
+QUEUE_DUMP_SR	PROC
+		pusham
+		MOV	DX, DUMP_PLAYER  ;
+		SHR	DL, 1		 ;
+		INC	DL		 ;
+		MOV	AX, [BX]	 ; sign of player
+		MOV	CX, [BX+2]	 ;
+		INC	AL		 ;
+		INC	CL		 ;
+		CUR_POS AL, CL		 ;
+		DOSCALL DOS_STWRCH	 ;
+		MOV	DI, [BX]		;
+		ADD	DI, 3			;
+		MOV	AX, DI			; left up corner of window
+		SHL	DI, 1			;
+		shl    di,1
+		shl    di,1
+		ADD	DI, AX			;
+		ADD	DI, AX			;
+		SHL	DI, 1			;
+		shl    di,1
+		shl    di,1
+		shl    di,1
+		ADD	DI, [BX+2]		;
+		ADD	DI, [BX+2]		;
+		ADD	DI, 2			;
+
+		MOV	CX, [BX+4]
+		SUB	CX, 4
+LOOP_Q_DUMP:	MOV	BX, Q_DUMP_START
+		COMP	Q_DUMP_START, Q_DUMP_END
+		JL	GO_Q_DUMP_01
+
+		MOVE	ES, SCR_SEGM
+		MOV	byte ptr ES:[DI+4], 'E'
+		MOV	byte ptr ES:[DI+6], 'N'
+		MOV	byte ptr ES:[DI+8], 'D'
+		MOVE	ES, MYARENA
+		JMP	Q_DUMP_EXIT
+
+GO_Q_DUMP_01:	MOV	AX, QUEUE[BX]
+		WRNUM_2SCR AX, DI
+
+		MOV	SI, DUMP_PLAYER
+		CMP	BX, Q_PTR[SI]
+		JNZ	GO_Q_DUMP_02
+		MOVE	ES, SCR_SEGM
+		MOV	ES:[DI], DL
+		MOVE	ES, MYARENA
+
+GO_Q_DUMP_02:	ADD	DI, 160
+		ADD	Q_DUMP_START, 2
+		DEC	CX
+		JZ	Q_DUMP_EXIT
+		JMP	LOOP_Q_DUMP
+
+Q_DUMP_EXIT:	popam
+		RET
+QUEUE_DUMP_SR	ENDP
+
+;==============================================================================
+MARS_DEBUG	PROC
+		pusham
+
+		CMP	GRAPHIC_DISPLAY, YES
+		JNZ	GO_CHR_DEBUG
+		JMP	GO_DEBUG_END
+
+;------------------------------------------------------------------------------
+;-----------------IS IT ALIVE ?--------------
+GO_CHR_DEBUG:	CMP	BOTH_DIED, YES
+		JZ	DEB_ITS_ALIVE
+		MOV	BX, CURR_PL
+		CMP	BATTLE_P_ALIVE[BX], 0
+		JNZ	DEB_ITS_ALIVE
+		JMP	DEBUG_EXIT
+DEB_ITS_ALIVE:
+		CALL	SAVE_SCREEN_01
+GO_DEBUG_START: CMP	BOTH_DEB, YES
+		JZ	BOTH_DEBUG
+		JMP	MANUAL_DEBUG
+
+BOTH_DEBUG:
+		MOV	BX, CURR_PL
+		MOVE	A_D_S_PR1[BX], MYPC
+
+		ARENA_DUMP DEB_W_A1, A_D_S_PR1, 0
+		ARENA_DUMP DEB_W_A2, A_D_S_PR2, 2
+
+		QUEUE_DUMP DEB_W_Q1, 0, Q_LE[0], 0
+		WOPEN	DEB_W_Q2
+		COMP	Q_DUMP_START, Q_DUMP_END
+		JGE	GO_MD_21
+		QUEUE_DUMP DEB_W_Q2, Q_DUMP_START, Q_LE[0], 0
+GO_MD_21:	MOV	DX, Q_LE_MAX
+		ADD	DX, Q_LE[2]
+		QUEUE_DUMP DEB_W_Q3, Q_LE_MAX, DX, 2
+		WOPEN	DEB_W_Q4
+		COMP	Q_DUMP_START, Q_DUMP_END
+		JGE	GO_MD_22
+		QUEUE_DUMP DEB_W_Q4, Q_DUMP_START, DX, 2
+GO_MD_22:	JMP	GO_DEBUG_END
+
+MANUAL_DEBUG:
+		MOVE	A_DUMP_START, DEBUG_START[0]
+		ARENA_DUMP DEB_W_A1, A_DUMP_START, 4
+		MOVE	A_DUMP_START, DEBUG_START[2]
+		ARENA_DUMP DEB_W_A3, A_DUMP_START, 4
+		MOVE	A_DUMP_START, DEBUG_START[4]
+		ARENA_DUMP DEB_W_A4, A_DUMP_START, 4
+
+LOOP_MAN_DEB:
+		MOV	DI, MAN_DEB_WIN
+
+		CMP	DI, 0
+		JNZ	GO_LMD_01
+		ARENA_DUMP DEB_W_A1, DEBUG_START[0], 4
+		JMP	GO_LMD_KEY
+
+GO_LMD_01:	CMP	DI, 2
+		JNZ	GO_LMD_02
+		ARENA_DUMP DEB_W_A3, DEBUG_START[2], 4
+		JMP	GO_LMD_KEY
+
+GO_LMD_02:	ARENA_DUMP DEB_W_A4, DEBUG_START[4], 4
+
+GO_LMD_KEY:
+		MOV	SI, DI
+		SHL	SI, 1
+		ADD	SI, DI
+		SHL	SI, 1
+		shl    si,1
+		ADD	SI, DI
+		SHL	SI, 1
+		ADD	SI, 805
+		MOV	CX, 23
+		MOVE	ES, SCR_SEGM
+LOOP_LI_01:	MOV	byte ptr ES:[SI], 01110000B
+		ADD	SI, 2
+		LOOP	LOOP_LI_01
+		MOVE	ES, MYARENA
+
+		KEYBRD	KBD_GETABUTTON
+		PUSH	AX
+
+		MOV	SI, DI
+		SHL	SI, 1
+		ADD	SI, DI
+		SHL	SI, 1
+		shl    si,1
+		ADD	SI, DI
+		SHL	SI, 1
+		ADD	SI, 805
+		MOV	CX, 23
+		MOVE	ES, SCR_SEGM
+LOOP_UNLI_01:	MOV	byte ptr ES:[SI], 00000111B
+		ADD	SI, 2
+		LOOP	LOOP_UNLI_01
+		MOVE	ES, MYARENA
+
+		POP	AX
+		CMP	AX, 5000H	; DOWN
+		JNZ	GO_MD_05
+		INC	DEBUG_START[DI]
+		ROLL	DEBUG_START[DI], A_LE
+		JMP	LOOP_MAN_DEB
+GO_MD_05:
+		CMP	AX, 4800H	; UP
+		JNZ	GO_MD_06
+		ADD	DEBUG_START[DI], A_LE-1
+		ROLL	DEBUG_START[DI], A_LE
+		JMP	LOOP_MAN_DEB
+GO_MD_06:
+		CMP	AX, 4D00H	; RIGHT
+		JNZ	GO_MD_07
+		ADD	MAN_DEB_WIN, 2
+		CMP	MAN_DEB_WIN, 6
+		JL	GO_MD_65
+		MOV	MAN_DEB_WIN, 0
+GO_MD_65:	JMP	LOOP_MAN_DEB
+GO_MD_07:
+		CMP	AX, 4B00H	; LEFT
+		JNZ	GO_MD_08
+		SUB	MAN_DEB_WIN, 2
+		CMP	MAN_DEB_WIN, -2
+		JG	GO_MD_75
+		MOV	MAN_DEB_WIN, 4
+GO_MD_75:	JMP	LOOP_MAN_DEB
+GO_MD_08:
+		CMP	AX, 5100H	; PG-DOWN
+		JNZ	GO_MD_09
+		ADD	DEBUG_START[DI], 16
+		ROLL	DEBUG_START[DI], A_LE
+		JMP	LOOP_MAN_DEB
+GO_MD_09:
+		CMP	AX, 4900H	; PG-UP
+		JNZ	GO_MD_10
+		ADD	DEBUG_START[DI], A_LE-16
+		ROLL	DEBUG_START[DI], A_LE
+		JMP	LOOP_MAN_DEB
+GO_MD_10:
+		CMP	AX, 4700H	; HOME
+		JNZ	GO_MD_11
+		MOVE	DEBUG_START[DI], MYPC
+		JMP	LOOP_MAN_DEB
+GO_MD_11:
+		CMP	AX, 4F00H	; END
+		JZ	GO_MD_1100
+		JMP	GO_MD_12
+GO_MD_1100:	CALL	SAVE_SCREEN_02
+		MOV	BX, MAN_DEB_WIN
+		MOVE	NUM_IN[2], NUM_IN_WIROW[BX]
+		MOVEB	NUM_IN_POS[1], NUM_IN_INROW[BX]
+GO_MD_1101:	WOPEN	NUM_IN
+		HANDLE_W NUM_IN
+		CMP	WINDOW_MOVED, YES
+		JNZ	GO_MD_1102
+		CALL	LOAD_SCREEN_02
+		JMP	GO_MD_1101
+GO_MD_1102:	CMP	KEYCODE, 011BH	   ; KEY_ESC
+		JNZ	GO_MD_1103
+		KEYBRD	KBD_GETABUTTON	   ; eat ESC
+		JMP	NUM_IN_END
+GO_MD_1103:	MOV	CH, NUM_IN_POS[0]
+		MOV	CL, NUM_IN_POS[1]
+		CUR_POS CH, CL
+		LEA	DX, NUM_STR_BUFF
+		DOSCALL DOS_STRDSTR
+		CUR_SIZE 16, 0
+		CMP	NUM_STR_BUFF[1], 0
+		JZ	GO_MD_1101
+		LEA	BX, NUM_STR
+		SUB	BX, OFFSET PROG
+		CALL	LD_NM_2AX
+		jz     aux_jump_1
+		Jmp	GO_MD_1101
+aux_jump_1:	CMP	AX, 8000
+		jl     aux_jump_2
+		Jmp	GO_MD_1101
+aux_jump_2:	MOVE	DEBUG_START[DI], AX
+NUM_IN_END:	CALL	LOAD_SCREEN_02
+		JMP	LOOP_MAN_DEB
+GO_MD_12:
+		JMP	PRESS_A_KEY
+GO_DEBUG_END:
+
+;-----------KEYS------------------------
+LOOP_MD_01:	KEYBRD	KBD_LDABUTTON
+		JZ	LOOP_MD_01
+
+		KEYBRD	KBD_GETABUTTON
+PRESS_A_KEY:	CMP	AH, KEY_ENTER
+		JNZ	GO_MD_01
+		MOV	CS:ENTER_PRESS, YES
+GO_MD_01:
+		CMP	AH, KEY_ESC
+		JNZ	GO_MD_02
+		MOV	CS:DEBUG, NO
+GO_MD_02:
+		CMP	AH, KEY_F1
+		JNZ	GO_MD_03
+		INC	CS:STATUS
+		AND	CS:STATUS, 1
+GO_MD_03:
+		CMP	GRAPHIC_DISPLAY, YES
+		JNZ	GO_TAB_TOO
+		JMP	DEBUG_EXIT
+
+GO_TAB_TOO:	CMP	AX, 0F09H	; TAB
+		JNZ	GO_MD_04
+		INC	BOTH_DEB
+		AND	BOTH_DEB, 1
+		CALL	LOAD_SCREEN_01
+		JMP	GO_DEBUG_START
+GO_MD_04:
+
+		CALL	LOAD_SCREEN_01
+DEBUG_EXIT:	popam
+		RET
+MARS_DEBUG	ENDP
+
+
+
